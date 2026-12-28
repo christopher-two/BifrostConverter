@@ -2,8 +2,8 @@ package org.christophertwo.bifrost.ui.theme
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import com.materialkolor.DynamicMaterialTheme
 import com.materialkolor.PaletteStyle
+import com.materialkolor.material3.DynamicMaterialTheme
 
 @Composable
 fun BifrostTheme(
