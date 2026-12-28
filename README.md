@@ -54,7 +54,13 @@ El cálculo se realiza directamente en la base seleccionada, y el resultado se m
 
 ## 4. Arquitectura Técnica
 
-El proyecto está construido sobre una base de **Kotlin Multiplatform** y sigue una arquitectura **MVVM (Model-View-ViewModel)** moderna dentro del módulo `composeApp`, que se compila para la JVM (`jvmMain`).
+El proyecto está construido sobre **Kotlin Multiplatform + Compose Multiplatform** y sigue una arquitectura **MVVM (Model-View-ViewModel)** moderna. El código compartido (lógica, estado, ViewModels, navegación, tema y UI) vive en el módulo `shared/src/commonMain`, mientras que cada plataforma tiene su propio punto de entrada:
+
+*   `shared`: código y recursos comunes para Android, iOS, JVM y Web (Wasm).
+*   `androidApp`: aplicación Android.
+*   `desktopApp`: aplicación de escritorio JVM para Windows, macOS y Linux.
+*   `webApp`: aplicación web con Kotlin/Wasm.
+*   `iosApp`: proyecto Xcode que consume el framework `Shared`.
 
 La interacción entre los componentes es unidireccional: la UI notifica al ViewModel de eventos, el ViewModel procesa la lógica y actualiza su Estado, y la UI reacciona a los cambios en el Estado.
 
@@ -98,10 +104,38 @@ Para ejecutar la aplicación en un entorno de desarrollo, sigue estos pasos:
     cd BifrostConverter
     ```
 
-2.  **Abre el proyecto en IntelliJ IDEA o Android Studio.**
+2.  **Escritorio (Windows, macOS y Linux):**
+    ```bash
+    ./gradlew :desktopApp:run
+    ```
+    Para generar el instalador nativo de la plataforma actual:
+    ```bash
+    ./gradlew :desktopApp:packageDistributionForCurrentOS
+    ```
 
-3.  **Ejecuta la configuración de `desktopApp`:**
-    *   Dentro del IDE, busca la configuración de ejecución `desktopApp`.
-    *   Haz clic en el botón de "Run" (ejecutar).
+3.  **Android:**
+    ```bash
+    ./gradlew :androidApp:assembleDebug
+    ```
+    O instalar directamente en un dispositivo/emulador conectado:
+    ```bash
+    ./gradlew :androidApp:installDebug
+    ```
 
-Esto compilará y lanzará la aplicación de escritorio en tu sistema operativo.
+4.  **Web (Kotlin/Wasm):**
+    ```bash
+    ./gradlew :webApp:wasmJsBrowserDevelopmentRun
+    ```
+    Para generar la distribución de producción en `webApp/build/dist/wasmJs/productionExecutable`:
+    ```bash
+    ./gradlew :webApp:wasmJsBrowserDistribution
+    ```
+
+5.  **iOS:**
+    *   Configura tu `TEAM_ID` en `iosApp/Configuration/Config.xcconfig`.
+    *   Abre `iosApp/iosApp.xcodeproj` en Xcode y ejecuta el esquema `iosApp` (requiere macOS con Xcode).
+
+6.  **Tests del código compartido:**
+    ```bash
+    ./gradlew :shared:jvmTest
+    ```
