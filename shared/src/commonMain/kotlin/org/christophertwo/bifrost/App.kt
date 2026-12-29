@@ -7,7 +7,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import org.christophertwo.bifrost.ui.navigation.NavigationApp
+import org.christophertwo.bifrost.navigation.NavigationApp
 import org.christophertwo.bifrost.ui.theme.BifrostTheme
 
 @Composable

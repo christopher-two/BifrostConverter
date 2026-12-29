@@ -9,6 +9,6 @@ fun initKoin() {
 
     startKoin {
         printLogger(Level.DEBUG)
-        modules(ViewmodelModule)
+        modules(appModule)
     }
 }
