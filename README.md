@@ -1,107 +1,222 @@
-# Bifrost Converter
-
 <p align="center">
-  <img src="Bifrost_converter.gif" alt="Bifrost Converter Demo" width="400"/>
+  <img src="docs/images/bifrost-logo.png" alt="Bifröst Converter" width="140" height="140" />
 </p>
 
-## 1. Resumen del Proyecto
+<h1 align="center">Bifröst Converter</h1>
 
-Bifrost Converter es una aplicación de escritorio multiplataforma (para Windows, macOS y Linux) que funciona como una calculadora y conversor de sistemas numéricos avanzado. Su propósito principal es demostrar un entendimiento profundo de los sistemas numéricos (Decimal, Binario, Hexadecimal, Octal) y una arquitectura de desarrollo moderna utilizando Kotlin Multiplatform (KMP).
+<p align="center">
+  <strong>Calculadora y conversor de sistemas numéricos multiplataforma</strong><br/>
+  Android · iOS · Windows · macOS · Linux · Web
+</p>
 
-El nombre "Bifrost" hace alusión al puente de la mitología nórdica que conecta dos mundos, simbolizando cómo la aplicación conecta diferentes sistemas numéricos a través de una lógica compartida y centralizada.
+<p align="center">
+  <img src="https://img.shields.io/badge/Estado-Concluido-success?style=for-the-badge" alt="Estado: Concluido" />
+  <img src="https://img.shields.io/badge/%C3%9Altima%20versi%C3%B3n-v1.0.0%20Final-7F52FF?style=for-the-badge" alt="Última versión: v1.0.0 Final" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge" alt="Licencia MIT" /></a>
+</p>
 
-## 2. Objetivos y Temas Demostrados
-Este proyecto está diseñado para exhibir las siguientes habilidades y conocimientos:
+<p align="center">
+  <img src="https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin 2.5.0" />
+  <img src="https://img.shields.io/badge/Compose%20Multiplatform-1.13.0-4285F4?style=flat-square" alt="Compose Multiplatform 1.13.0" />
+  <img src="https://img.shields.io/badge/Gradle-9.8.1-02303A?style=flat-square&logo=gradle&logoColor=white" alt="Gradle 9.8.1" />
+  <img src="https://img.shields.io/badge/Arquitectura-Clean%20%2B%20MVI-FF6B6B?style=flat-square" alt="Clean Architecture + MVI" />
+  <img src="https://img.shields.io/badge/UI-Material%203%20Expressive-6750A4?style=flat-square" alt="Material 3 Expressive" />
+</p>
 
-**Fundamentos de Ciencias de la Computación:**
+> [!IMPORTANT]
+> **Proyecto concluido.** La versión **v1.0.0** es la **última versión estable y final** de Bifröst Converter. El desarrollo activo ha finalizado y no se planean nuevas funcionalidades.
 
-*   **Sistemas Numéricos:** Dominio completo de las bases numéricas 10, 2, 16 y 8, incluyendo las reglas de conversión y validación de cada una.
+---
 
-*   **Operaciones Aritméticas de Bajo Nivel:** Comprensión de cómo se realizan las operaciones matemáticas (+, -, *, /) en diferentes bases.
+## Vista previa
 
-**Arquitectura de Software Moderno:**
+<p align="center">
+  <img src="docs/images/calculator-preview.png" alt="Calculadora de Bifröst Converter con Material 3 Expressive" width="420" />
+</p>
 
-*   **Kotlin Multiplatform (KMP):** Habilidad para estructurar un proyecto donde la lógica de negocio crítica se escribe una sola vez en Kotlin y se comparte entre diferentes plataformas.
+<p align="center">
+  <em>Calculadora con Material 3 Expressive: Material Shapes, morphing y MotionScheme expresivo.</em>
+</p>
 
-**Desarrollo de UI para Escritorio:**
+---
 
-*   **Interfaces de Usuario Reactivas:** Capacidad para construir una interfaz de usuario (UI) fluida y moderna para escritorio utilizando Compose for Desktop, que se actualiza en tiempo real.
+## Descripción
 
-## 3. Funcionalidades Clave
-### 3.1. Conversión en Tiempo Real
-La ventana principal de la aplicación presenta cuatro campos de texto, cada uno correspondiente a un sistema numérico:
+**Bifröst Converter** es una aplicación multiplataforma construida con **Kotlin Multiplatform** y **Compose Multiplatform** que reúne una calculadora y un conversor de sistemas numéricos con precisión arbitraria.
 
-*   **Decimal (Base 10):** Acepta dígitos del 0 al 9.
+El nombre **Bifröst** hace referencia al puente de la mitología nórdica que conecta mundos: la aplicación conecta los sistemas **binario, octal, decimal y hexadecimal** sobre una única base de código compartida.
 
-*   **Binario (Base 2):** Acepta solo los dígitos 0 y 1.
+## Versiones y descargas
 
-*   **Hexadecimal (Base 16):** Acepta dígitos del 0 al 9 y letras de la A a la F.
+### Última versión: `v1.0.0` (Final)
 
-*   **Octal (Base 8):** Acepta dígitos del 0 al 7.
+| Plataforma | Distribución | Descarga |
+| :--- | :--- | :---: |
+| Windows | Instalador `.msi` | [Descargar](https://github.com/christopher-two/BifrostConverter/releases) |
+| macOS | Imagen `.dmg` | [Descargar](https://github.com/christopher-two/BifrostConverter/releases) |
+| Linux | Paquete `.deb` | [Descargar](https://github.com/christopher-two/BifrostConverter/releases) |
+| Android | APK | [Descargar](https://github.com/christopher-two/BifrostConverter/releases) |
+| iOS | Proyecto Xcode / Framework | [Ver en GitHub](https://github.com/christopher-two/BifrostConverter/tree/release/v1.0.0/iosApp) |
+| Web | Kotlin/Wasm | [Ver en GitHub](https://github.com/christopher-two/BifrostConverter/tree/release/v1.0.0/webApp) |
 
-La funcionalidad clave es la sincronización bidireccional instantánea. Cuando el usuario escribe un número válido en cualquier de los campos, los otros tres se actualizan en tiempo real para mostrar su valor equivalente.
+<p align="center">
+  <a href="https://github.com/christopher-two/BifrostConverter/releases">
+    <img src="https://img.shields.io/badge/Descargar%20v1.0.0-Final-7F52FF?style=for-the-badge&logo=github&logoColor=white" alt="Descargar v1.0.0" />
+  </a>
+</p>
 
-### 3.2. Operaciones Aritméticas por Base
-La aplicación incluye una vista de calculadora que permite al usuario:
+### Historial de versiones
 
-*   Seleccionar una base de operación (Decimal, Binario, Hexadecimal u Octal).
+| Versión | Estado | Notas |
+| :--- | :--- | :--- |
+| **v1.0.0** | ✅ **Última versión · Final** | Arquitectura multiplataforma completa, Clean Architecture + MVI, Material 3 Expressive y dependencias actualizadas. |
+| Versiones previas | Histórico | No hubo releases públicas anteriores a `v1.0.0`. |
 
-*   Introducir dos operandos en esa base.
+---
 
-*   Realizar una operación aritmética básica (+, -, *, /).
+## Características
 
-El cálculo se realiza directamente en la base seleccionada, y el resultado se muestra en la misma base.
+- **Conversión entre bases numéricas:** binario (base 2), octal (base 8), decimal (base 10) y hexadecimal (base 16).
+- **Aritmética de precisión arbitraria:** suma, resta, multiplicación, división y módulo con `BigInteger` multiplataforma.
+- **Teclado adaptativo:** los dígitos disponibles se habilitan según el sistema numérico seleccionado.
+- **Diseño Material 3 Expressive:** Material Shapes, morphing de shapes, `MotionScheme.expressive()` y paleta dinámica con MaterialKolor.
+- **Multiplataforma real:** mismo código de dominio y UI para Android, iOS, escritorio JVM y Web con Kotlin/Wasm.
+- **Arquitectura escalable:** Clean Architecture + MVI por features, con casos de uso, repositorios e inyección de dependencias con Koin.
 
-## 4. Arquitectura Técnica
+## Stack Tecnológico
 
-El proyecto está construido sobre una base de **Kotlin Multiplatform** y sigue una arquitectura **MVVM (Model-View-ViewModel)** moderna dentro del módulo `composeApp`, que se compila para la JVM (`jvmMain`).
+| Área | Tecnología |
+| :--- | :--- |
+| Lenguaje | Kotlin `2.5.0` |
+| Multiplataforma | Kotlin Multiplatform |
+| UI | Compose Multiplatform `1.13.0` + Material 3 Expressive |
+| Tema dinámico | MaterialKolor `6.1.0` |
+| Navegación | Navigation Compose `2.10.0` |
+| Ciclo de vida | Lifecycle `2.11.0` |
+| Inyección de dependencias | Koin `4.2.2` |
+| Precisión arbitraria | BigNum `0.4.0` |
+| Corrutinas | kotlinx-coroutines `1.11.0` |
+| Build | Gradle `9.8.1` + AGP `9.4.1` |
+| Android | Compose Activity `1.13.1`, compileSdk `37.1`, minSdk `24` |
+| Escritorio | Compose for Desktop (Windows, macOS, Linux) |
+| Web | Kotlin/Wasm |
+| iOS | Framework `Shared` + Xcode |
 
-La interacción entre los componentes es unidireccional: la UI notifica al ViewModel de eventos, el ViewModel procesa la lógica y actualiza su Estado, y la UI reacciona a los cambios en el Estado.
+---
 
-### 4.1. Componentes Principales
+## Arquitectura
 
-*   **UI / Vistas (Compose for Desktop):**
-    *   Construida con **Compose for Desktop**, la interfaz es declarativa y reactiva.
-    *   `CalculatorScreen.kt`: Es la pantalla principal que contiene la UI de la calculadora. Observa el estado del `CalculatorViewModel` y le envía eventos del usuario.
-    *   `StartScreen.kt`: Pantalla de bienvenida de la aplicación.
-    *   `components/`: Contiene elementos de UI reutilizables como `NumeralView.kt` (para mostrar los valores) y `CalculatorKeypad.kt` (el teclado numérico y de operaciones).
+El proyecto sigue **Clean Architecture** y **MVI** organizados por **features**. Cada feature separa sus responsabilidades en `data`, `domain` y `presentation`; los ViewModels dependen únicamente de casos de uso, nunca directamente de repositorios.
 
-*   **ViewModel (`CalculatorViewModel.kt`):**
-    *   Actúa como el cerebro de la pantalla de la calculadora. No contiene ninguna referencia a la UI de Compose.
-    *   Mantiene el estado de la UI en un `StateFlow` a través de la clase `CalculatorState`.
-    *   Centraliza toda la lógica de negocio: validación de entradas, cálculos aritméticos (usando `java.math.BigInteger` para precisión) y cambios de base numérica.
-    *   Procesa las acciones del usuario definidas en la interfaz sellada `CalculatorEvent`.
+```text
+BifrostConverter/
+├── shared/                         # Código y UI compartidos (KMP)
+│   └── src/commonMain/kotlin/org/christophertwo/bifrost/
+│       ├── features/
+│       │   ├── calculator/
+│       │   │   ├── data/repository/
+│       │   │   ├── domain/
+│       │   │   │   ├── model/
+│       │   │   │   ├── repository/
+│       │   │   │   └── usecase/
+│       │   │   └── presentation/calculator/
+│       │   │       ├── state/
+│       │   │       ├── intent/
+│       │   │       ├── effect/
+│       │   │       └── components/
+│       │   └── start/
+│       │       ├── data/
+│       │       ├── domain/
+│       │       └── presentation/start/
+│       ├── navigation/
+│       ├── di/
+│       └── ui/theme/
+├── androidApp/                     # Aplicación Android
+├── desktopApp/                     # Aplicación JVM (Windows, macOS, Linux)
+├── webApp/                         # Aplicación Web (Kotlin/Wasm)
+├── iosApp/                         # Proyecto Xcode
+├── gradle/libs.versions.toml       # Catálogo de versiones
+└── LICENSE
+```
 
-*   **Estado (`CalculatorState.kt`):**
-    *   Una `data class` inmutable que representa el estado completo de la UI de la calculadora en un momento dado (ej. `currentValue`, `currentSystem`, `operation`, etc.).
-    *   Cuando el estado cambia, la UI de Compose se recompone automáticamente para reflejar los nuevos datos.
+### Flujo MVI
 
-*   **Eventos (`CalculatorEvent.kt`):**
-    *   Una `sealed interface` que define todas las posibles interacciones del usuario (ej. `DigitInput`, `OperationInput`, `Clear`, `Equals`). Esto crea un contrato claro entre la UI y el ViewModel.
+```text
+UI ──Intent──▶ ViewModel ──▶ Caso de uso ──▶ Repositorio
+▲                    │
+└──── State ◀────────┘
+```
 
-*   **Modelos y Utilidades:**
-    *   `utils/enums/`: Contiene enumeraciones como `NumeralSystem.kt` y `Operation.kt` para representar las bases numéricas y las operaciones de forma segura y legible.
-    *   `utils/routes/`: Define las rutas de navegación de la aplicación.
+---
 
-*   **Navegación (`NavigationApp.kt`):**
-    *   Utiliza la biblioteca `androidx.navigation.compose` para gestionar la transición entre las diferentes pantallas de la aplicación (`StartScreen` y `CalculatorScreen`).
+## Cómo ejecutar el proyecto
 
-*   **Inyección de Dependencias (`di/ViewmodelModule.kt`):**
-    *   Se utiliza **Koin** para la inyección de dependencias, lo que facilita la creación y provisión de instancias de los ViewModels a las vistas correspondientes.
+### Requisitos
 
-## 5. Cómo Ejecutar el Proyecto
-Para ejecutar la aplicación en un entorno de desarrollo, sigue estos pasos:
+- JDK 21+
+- Android SDK para compilar Android
+- Xcode en macOS para iOS
 
-1.  **Clona el repositorio:**
-    ```bash
-    git clone https://github.com/christopher-two/BifrostConverter.git
-    cd BifrostConverter
-    ```
+### Escritorio (Windows, macOS y Linux)
 
-2.  **Abre el proyecto en IntelliJ IDEA o Android Studio.**
+```bash
+./gradlew :desktopApp:run
+```
 
-3.  **Ejecuta la configuración de `desktopApp`:**
-    *   Dentro del IDE, busca la configuración de ejecución `desktopApp`.
-    *   Haz clic en el botón de "Run" (ejecutar).
+Generar instalador nativo de la plataforma actual:
 
-Esto compilará y lanzará la aplicación de escritorio en tu sistema operativo.
+```bash
+./gradlew :desktopApp:packageDistributionForCurrentOS
+```
+
+### Android
+
+```bash
+./gradlew :androidApp:assembleDebug
+```
+
+Instalar en dispositivo/emulador conectado:
+
+```bash
+./gradlew :androidApp:installDebug
+```
+
+### Web (Kotlin/Wasm)
+
+```bash
+./gradlew :webApp:wasmJsBrowserDevelopmentRun
+```
+
+Generar distribución de producción:
+
+```bash
+./gradlew :webApp:wasmJsBrowserDistribution
+```
+
+El resultado queda en `webApp/build/dist/wasmJs/productionExecutable`.
+
+### iOS
+
+1. Configura tu `TEAM_ID` en `iosApp/Configuration/Config.xcconfig`.
+2. Abre `iosApp/iosApp.xcodeproj` en Xcode.
+3. Ejecuta el esquema `iosApp` (requiere macOS con Xcode).
+
+### Tests
+
+```bash
+./gradlew :shared:jvmTest
+```
+
+---
+
+## Licencia
+
+Este proyecto está distribuido bajo la licencia **MIT**. Consulta el archivo [LICENSE](LICENSE) para más información.
+
+```text
+Copyright (c) 2025-2026 Christopher Two
+```
+
+<p align="center">
+  Hecho con 💜 y Kotlin Multiplatform · <strong>v1.0.0 — Proyecto concluido</strong>
+</p>
